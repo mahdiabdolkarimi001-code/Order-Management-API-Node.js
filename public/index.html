@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدیریت سفارشات پیشرفته</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>🚀 مدیریت سفارشات پیشرفته 🚀</h1>
+
+    <!-- Navigation Tabs -->
+    <div class="tab-navigation">
+      <button onclick="showSection('products')" class="tab-button active" data-section="products">محصولات</button>
+      <button onclick="showSection('customers')" class="tab-button" data-section="customers">مشتریان</button>
+      <button onclick="showSection('orders')" class="tab-button" data-section="orders">سفارشات</button>
+    </div>
+
+    <!-- Products Section -->
+    <div id="products" class="section active-section">
+      <h2 class="section-title">محصولات موجود</h2>
+      <form id="productForm" class="form-grid">
+        <input type="hidden" id="productId">
+        <input type="text" id="productName" placeholder="نام محصول" class="input-field" required>
+        <input type="number" id="productPrice" placeholder="قیمت (مثلا: 150.50)" class="input-field" min="0" step="0.01" required>
+        <input type="number" id="productStock" placeholder="موجودی" class="input-field" min="0" required>
+        <button type="submit" class="submit-button product-submit-button">افزودن/ویرایش محصول</button>
+      </form>
+      <ul id="productList" class="item-list"></ul>
+    </div>
+
+    <!-- Customers Section -->
+    <div id="customers" class="section hidden">
+      <h2 class="section-title">مشتریان وفادار</h2>
+      <form id="customerForm" class="form-grid">
+        <input type="hidden" id="customerId">
+        <input type="text" id="customerName" placeholder="نام مشتری" class="input-field" required>
+        <input type="email" id="customerEmail" placeholder="آدرس ایمیل" class="input-field" required>
+        <input type="tel" id="customerPhone" placeholder="شماره تلفن (مثلا: 09123456789)" class="input-field" required>
+        <button type="submit" class="submit-button customer-submit-button">افزودن/ویرایش مشتری</button>
+      </form>
+      <ul id="customerList" class="item-list"></ul>
+    </div>
+
+    <!-- Orders Section -->
+    <div id="orders" class="section hidden">
+      <h2 class="section-title">سفارشات جدید</h2>
+      <form id="orderForm" class="form-grid">
+        <input type="text" id="orderCustomerId" placeholder="شناسه مشتری" class="input-field" required>
+        <input type="text" id="orderProductId" placeholder="شناسه محصول" class="input-field" required>
+        <input type="number" id="orderQuantity" placeholder="تعداد" class="input-field" min="1" required>
+        <button type="submit" class="submit-button order-submit-button">ایجاد سفارش</button>
+      </form>
+      <ul id="orderList" class="item-list"></ul>
+    </div>
+  </div>
+
+  <footer>
+    <p>ساخته شده با ❤️ | با HTML و CSS خالص</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
